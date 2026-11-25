@@ -110,7 +110,7 @@ export const line = o => {
 
   s += '<g data-sc-s="series"' + (fuera ? recortado(R.k) : '') + '>'
   for (const t of tramos) s += '<path class="sc-a-in" d="' + area(t.a, t.b) + '" fill="url(#scg' + (t.arriba ? 'w' : 'a') + R.k + ')"></path>'
-  tramos.forEach((t, i) => { s += '<path class="sc-a-draw" pathLength="100" d="' + pts(t.a, t.b) + '" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="stroke:' + col(t.arriba ? alerta : hue) + ';--i:' + i * 5 + '"></path>' })
+  tramos.forEach((t, i) => { s += '<path class="sc-a-draw" pathLength="100" d="' + pts(t.a, t.b) + '" fill="none" stroke-width="' + (compact ? '3' : '3.4') + '"' + (compact ? ' vector-effect="non-scaling-stroke"' : '') + ' stroke-linejoin="round" stroke-linecap="round" style="stroke:' + col(t.arriba ? alerta : hue) + ';--i:' + i * 5 + '"></path>' })
   // Un punto aislado entre dos huecos se dibuja como punto.
   for (let i = 0; i <= firme; i++) {
     if (v[i] !== null && (i === 0 || v[i - 1] === null) && (i === N - 1 || v[i + 1] === null)) s += '<circle class="sc-a-in" cx="' + x(i) + '" cy="' + y(v[i]) + '" r="2.5" style="fill:' + col(thr !== null && v[i] >= thr ? alerta : hue) + '"></circle>'
@@ -127,7 +127,7 @@ export const line = o => {
     c.forEach((n, i) => {
       if (n !== null) d += (i && c[i - 1] !== null ? ' L ' : ' M ') + x(i) + ' ' + y(n)
     })
-    s += '<g data-sc-s="compare" class="sc-a-in"' + (fuera ? recortado(R.k) : '') + '><path d="' + d + '" fill="none" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" style="stroke:' + col(o.compare.hue || 'neutral') + '"></path></g>'
+    s += '<g data-sc-s="compare" class="sc-a-in"' + (fuera ? recortado(R.k) : '') + '><path d="' + d + '" fill="none" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" style="stroke:' + col(o.compare.hue || 'neutral') + '"></path></g>'
   }
 
   // Movimientos (depósitos, retiros, dividendos): una guía vertical y un punto sobre la serie, en la posición ORIGINAL.
@@ -164,7 +164,7 @@ export const line = o => {
   if (o.buffer && v[N - 2] !== null && v[N - 1] !== null) {
     s += '<path d="' + area(N - 2, N - 1) + '" style="fill:' + tinte(finHue, 'var(--sc-track)') + '"></path>'
     s += '<path d="' + area(N - 2, N - 1) + '" mask="' + R.d + '" class="sc-hatch" style="fill:' + col(finHue) + '"></path>'
-    s += '<path d="' + pts(N - 2, N - 1) + '" fill="none" stroke-width="2.2" stroke-dasharray="3 4" stroke-linecap="round" style="stroke:' + col(finHue) + '"></path>'
+    s += '<path d="' + pts(N - 2, N - 1) + '" fill="none" stroke-width="3.4" stroke-dasharray="3 4" stroke-linecap="round" style="stroke:' + col(finHue) + '"></path>'
   }
   if (v[N - 1] !== null) s += '<circle class="sc-glow" cx="' + x(N - 1) + '" cy="' + y(v[N - 1]) + '" r="5.5" stroke-width="3" style="fill:' + col(finHue) + ';stroke:var(--sc-surface)"></circle>'
   s += '</g>'

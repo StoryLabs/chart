@@ -328,6 +328,24 @@ describe('line', () => {
   })
 })
 
+describe('line compacto', () => {
+  test('compacto: el trazo no se deforma (vector-effect) y va en grosor 3', () => {
+    const html = SC.line({ compact: true, values: [12, 18, 15, 22], max: 40 })
+
+    expect(html).toContain('preserveAspectRatio="none"')
+    expect(html).toContain('vector-effect="non-scaling-stroke"')
+    expect(html).toContain('stroke-width="3"')
+  })
+
+  test('normal: la serie va en 3.4 y el compare en 2.4', () => {
+    const html = SC.line({ values: [10, 20, 30], max: 100, compare: { values: [15, 15, 15] } })
+
+    expect(html).toContain('stroke-width="3.4"')
+    expect(html).toContain('stroke-width="2.4"')
+    expect(html).not.toContain('vector-effect')
+  })
+})
+
 describe('stackedLine', () => {
   const o = { max: 100, series: [{ key: 'a', label: 'A', hue: 'blue', values: [10, 20, 30] }, { key: 'b', label: 'B', hue: 'violet', values: [5, 5, 5] }] }
 
