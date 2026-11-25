@@ -365,6 +365,26 @@ test('H3: --sc-label-w ensancha la columna del rótulo en range y diverging', as
   expect(await page.locator('#c-diverging-residuo .sc-nm').first().evaluate(e => e.getBoundingClientRect().width)).toBeGreaterThan(160)
 })
 
+test('line compacta: ocupa todo el ancho del contenedor', async ({ page }) => {
+  const r = await page.evaluate(() => {
+    const el = document.getElementById('c-state-empty')
+
+    el.style.width = '400px'
+    el.style.padding = '0'
+    window.SC.render(el, window.SC.line({ compact: true, values: [12, 18, 15, 22], max: 40 }))
+    const c = el.querySelector('.sc-line.sc-compact')
+
+    c.style.height = '84px'
+    const svg = c.querySelector('svg').getBoundingClientRect()
+
+    return { display: getComputedStyle(c).display, svgWidth: svg.width, boxWidth: c.getBoundingClientRect().width }
+  })
+
+  expect(r.display).toBe('block')
+  expect(r.boxWidth).toBeCloseTo(400, 0)
+  expect(r.svgWidth).toBeCloseTo(400, 0)
+})
+
 test('bullet compacto: alto ≤ 30 px, barra de 5 a 6 px, y se acomoda desde 60 px', async ({ page }) => {
   const r = await page.evaluate(() => {
     const el = document.getElementById('c-state-empty')
