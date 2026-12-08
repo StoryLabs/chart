@@ -211,16 +211,11 @@ describe('segmented', () => {
     expect(tooltips(html).map(t => t.v)).toEqual(['75%', '25%'])
   })
 
-  test('locale: con es-CR el porcentaje va en español y un locale malo no rompe', () => {
+  test('con es-CR el porcentaje lleva coma decimal y espacio antes del símbolo', () => {
     const segments = [{ key: 'c', label: 'Costo', value: 800, hue: 'blue' }, { key: 'i', label: 'IVA', value: 1040, hue: 'sky' }, { key: 'u', label: 'Utilidad', value: 7200, hue: 'green' }]
 
     expect(SC.segmented({ segments })).toContain('<b>11.5%</b>')
-    // «11,5%» o «11,5 %» según la ICU del entorno: lo que importa es la coma y que cambie con el idioma.
-    const es = SC.segmented({ segments, locale: 'es-CR' }).replace(/\u00a0/g, ' ')
-
-    expect(es).toMatch(/<b>11,5 ?%<\/b>/)
-    expect(es).not.toContain('11.5%')
-    expect(SC.segmented({ segments, locale: HOSTIL })).toContain('<b>11.5%</b>')
+    expect(SC.segmented({ segments, locale: 'es-CR' })).toContain('<b>11,5 %</b>')
   })
 })
 

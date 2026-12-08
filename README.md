@@ -285,7 +285,7 @@ Al apagar un tramo desde la leyenda, los demás se reparten el lugar.
 | Opción | Tipo |
 |---|---|
 | `segments` ★ | `[{ key, label, value, detail, hue, hatched }]` |
-| `locale` | El idioma del porcentaje, por defecto `'en-US'`: con `'es-CR'` sale «11,5%». |
+| `locale` | Idioma del porcentaje. Por defecto usa `'en-US'` («11.5%»). Con `'es-CR'` muestra «11,5 %». |
 
 </details>
 

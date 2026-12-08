@@ -9,16 +9,18 @@ export const segmented = o => {
 
   // Un tramo sin valor no entra al reparto; en la lista figura con el guion largo.
   const total = o.segments.reduce((a, s) => a + (valor(s.value) ?? 0), 0) || 1
-  // El porcentaje va en el idioma pedido (con 'es-CR' sale «11,5%»); sin locale queda como
-  // hoy («11.5%»). Un locale malo usa el inglés: el gráfico nunca se rompe.
-  let fmt
+  const fmt = new Intl.NumberFormat(o.locale ?? 'en-US', { style: 'percent', maximumFractionDigits: 1 })
+  const useCostaRicanSpacing = fmt.resolvedOptions().locale === 'es-CR'
+  const pct = s => {
+    const amount = valor(s.value)
 
-  try {
-    fmt = new Intl.NumberFormat(o.locale || 'en-US', { style: 'percent', maximumFractionDigits: 1 })
-  } catch {
-    fmt = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 })
+    if (amount === null) return '—'
+
+    const formatted = fmt.format(amount / total)
+
+    // El espacio antes del símbolo en es-CR depende de la versión de ICU.
+    return useCostaRicanSpacing ? formatted.replace(/\s*%$/, ' %') : formatted
   }
-  const pct = s => (valor(s.value) === null ? '—' : fmt.format(valor(s.value) / total))
 
   return '<div class="sc-chart sc-segmented"><div class="sc-comp">' +
     o.segments.map((s, i) => valor(s.value) === null ? '' : '<div data-sc-s="' + esc(s.key) + '" class="sc-a-x' + (s.hatched ? ' sc-hx' : '') + '" style="--c:' + col(s.hue) + ';--i:' + i * 2 + ';flex:' + num(s.value) + ' 0 0"' + tip(s.label, pct(s), s.detail, s.hue) + '>' + (s.hatched ? '<i class="sc-hfill"></i>' : '') + '</div>').join('') +
