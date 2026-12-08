@@ -12,6 +12,7 @@ export const heatmap = o => {
 
   const hue = o.hue || 'sky'
   const cols = o.values[0].length
+  const colStart = num(o.colStart)
   const L = 52, T = 6, celda = 21, salto = 24
   // Una opción escalar mala nunca lanza: usa el default.
   const tope = Math.max(1, Math.floor(num(o.steps)) || 3)
@@ -61,9 +62,15 @@ export const heatmap = o => {
   if (vacias.length) s += trazo(vacias, 'color-mix(in srgb, var(--sc-neutral) var(--sc-track), var(--sc-surface))') + trazo(vacias, 'var(--sc-neutral)', ' mask="' + R.d + '" class="sc-hatch"')
   s += '</g>'
 
-  for (const h of o.colTicks || [0, cols - 1]) s += '<text x="' + (L + h * salto + celda / 2) + '" y="' + (T + o.rows.length * salto + 14) + '" text-anchor="middle">' + esc(pad(h)) + '</text>'
+  for (const hour of o.colTicks || [colStart, colStart + cols - 1]) {
+    const column = hour - colStart
+
+    s += '<text x="' + (L + column * salto + celda / 2) + '" y="' + (T + o.rows.length * salto + 14) + '" text-anchor="middle">' + esc(pad(hour)) + '</text>'
+  }
 
   const datos = { v: compacto, w: motivos, r: o.rows, L, T, s: salto, c: celda, u: o.unit || null, e: o.emptyLabel || textos.empty, hue }
+
+  if (colStart) datos.colStart = colStart
 
   s += '<rect class="sc-celda" x="0" y="0" width="' + (celda + 4) + '" height="' + (celda + 4) + '" rx="7" fill="none" stroke-width="2" visibility="hidden" style="stroke:var(--sc-text)"></rect>'
   s += '<rect data-sc-heat="' + esc(JSON.stringify(datos)) + '" x="' + L + '" y="' + T + '" width="' + cols * salto + '" height="' + o.rows.length * salto + '" fill="transparent"></rect>'

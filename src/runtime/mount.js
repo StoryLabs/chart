@@ -122,7 +122,7 @@ export const mount = () => {
     marco.setAttribute('visibility', 'visible')
     const vacia = typeof n === 'string'
 
-    mostrar(ev, d.r[f] + ' · ' + pad(h) + ':00', vacia ? d.e : d.u ? cuenta(n, d.u) : n, vacia ? d.w[+n] : '', !vacia && n > 0 ? d.hue : 'neutral')
+    mostrar(ev, d.r[f] + ' · ' + pad((d.colStart ?? 0) + h) + ':00', vacia ? d.e : d.u ? cuenta(n, d.u) : n, vacia ? d.w[+n] : '', !vacia && n > 0 ? d.hue : 'neutral')
   }
 
   const seguir = (cap, ev) => {

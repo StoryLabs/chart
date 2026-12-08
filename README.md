@@ -615,7 +615,8 @@ el tooltip muestra el motivo.
 | `steps` | number | `3`. Cuántos niveles de color. |
 | `unit` | `[singular, plural]` | |
 | `emptyLabel` | string | `'Sin datos'` |
-| `colTicks` | number[] | Qué columnas llevan rótulo. |
+| `colStart` | number | `0`. Hora de la primera columna en el eje y el tooltip. |
+| `colTicks` | number[] | Horas que llevan rótulo en el eje. Por omisión, la primera y la última. |
 | `hue` | tono | `'sky'` |
 | `label` | string | |
 
